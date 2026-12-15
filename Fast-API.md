@@ -9,47 +9,47 @@ Dans ton environnement virtuel :
 
 
 **3. Vérifie :**
-`pip show fastapi`
-`pip show uvicorn`
+ * pip show fastapi
+ * pip show uvicorn
 
 **4. Démarrer BMMAI API**
 Depuis la racine du projet :
-`python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`
+* python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 
 Tu devrais obtenir un message similaire à :
-`Uvicorn running on http://127.0.0.1:8000`
+* Uvicorn running on http://127.0.0.1:8000
 
 **4. Tester avec Swagger**
 Endpoint à tester
-Ouvre dans ton navigateur :
-[BMMAI API — Swagger UI](http://127.0.0.1:8000/docs?utm_source=chatgpt.com)Tu trouveras :
+* Ouvre dans ton navigateur :
+* [BMMAI API — Swagger UI](http://127.0.0.1:8000/docs?utm_source=chatgpt.com)Tu trouveras :
 
-`POST /api/rag/ask`
+* POST /api/rag/ask
 
 Clique sur Try it out, puis utilise :
-`{`
-  `"question": "Explique-moi comment fonctionne Event Subscriber dans Drupal 11 selon la documentation indexée.",`
-  `"top_k": 5`
-`}`
+{
+  "question": "Explique-moi comment fonctionne Event Subscriber dans Drupal 11 selon la documentation indexée.",
+  "top_k": 5
+}
 
 
 Clique sur Execute.
 
 **5. Résultat JSON attendu**
 La structure devrait ressembler à ceci :
-`{`
-  `"question": "Explique-moi comment fonctionne Event Subscriber dans Drupal 11 selon la documentation indexée.",`
-  `"answer": "Un Event Subscriber permet...",`
-  `"sources": [`
-    `{`
-      `"document": "drupal_guide.pdf",`
-      `"page": 1,`
-      `"distance": 0.28,`
-      `"content": "Drupal 11 permet de créer des événements personnalisés..."`
-    `}`
-  `]`
-`}`
+{
+  "question": "Explique-moi comment fonctionne Event Subscriber dans Drupal 11 selon la documentation indexée.",
+  "answer": "Un Event Subscriber permet...",
+  "sources": [
+    {
+      "document": "drupal_guide.pdf",
+      "page": 1,
+      "distance": 0.28,
+      "content": "Drupal 11 permet de créer des événements personnalisés..."
+    }
+  ]
+}
 
 
 Les valeurs sont illustratives.
